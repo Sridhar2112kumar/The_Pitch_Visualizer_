@@ -1,23 +1,120 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+<meta charset="UTF-8">
 <title>Pitch Visualizer</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    width:700px;
+    padding:40px;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:#333;
+}
+
+p{
+    text-align:center;
+    color:#555;
+    margin-bottom:30px;
+}
+
+textarea{
+    width:100%;
+    padding:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:16px;
+    resize:none;
+}
+
+select{
+    width:100%;
+    padding:10px;
+    margin-top:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    background:#4facfe;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#00c6ff;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    font-size:14px;
+    color:#777;
+}
+
+</style>
+
 </head>
 
 <body>
 
-<h1>Pitch Visualizer</h1>
+<div class="container">
+
+<h1>🎬 Pitch Visualizer</h1>
+
+<p>
+Transform your narrative into an AI-generated visual storyboard.
+Paste your story below and watch it turn into scenes.
+</p>
 
 <form action="/generate" method="post">
 
-<textarea name="story" rows="10" cols="80"
-placeholder="Paste your narrative text here..."></textarea>
+<textarea name="story" rows="10"
+placeholder="Example: Our customer struggled with slow logistics. After adopting our AI platform, delivery time dropped by 40% and customer satisfaction increased dramatically..."></textarea>
 
-<br><br>
+<select name="style">
+<option value="digital art">Digital Art</option>
+<option value="photorealistic">Photorealistic</option>
+<option value="cinematic lighting">Cinematic</option>
+<option value="cartoon illustration">Cartoon</option>
+<option value="watercolor painting">Watercolor</option>
+</select>
 
 <button type="submit">Generate Storyboard</button>
 
 </form>
+
+<div class="footer">
+Built with AI Image Generation + Flask
+</div>
+
+</div>
 
 </body>
 </html>
